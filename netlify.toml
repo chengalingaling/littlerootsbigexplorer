@@ -1,0 +1,14 @@
+[[headers]]
+  for = "/*.m4a"
+  [headers.values]
+    Content-Type = "audio/mp4"
+    Cache-Control = "public, max-age=31536000"
+    Accept-Ranges = "bytes"
+    Access-Control-Allow-Origin = "*"
+    Access-Control-Allow-Headers = "Range"
+    Access-Control-Expose-Headers = "Content-Range, Content-Length, Accept-Ranges"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"

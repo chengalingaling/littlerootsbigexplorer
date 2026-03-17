@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Little Roots, Big Explorers · 小根大探险家</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Baloo+2:wght@400;600;700;800;900&family=Ma+Shan+Zheng&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green:   #2D6A4F;
+  --green-d: #1a3d2e;
+  --green-l: #52a67a;
+  --gold:    #E9A826;
+  --gold-l:  #FDF0CC;
+  --rust:    #C45C26;
+  --bark:    #5C3D1E;
+  --cream:   #FDF6E3;
+  --cream-d: #F5EDD0;
+  --ink:     #1C1A14;
+  --muted:   #7A6E5F;
+  --white:   #FFFFFF;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body{
+  font-family:'Baloo 2',cursive;
+  background:var(--cream);
+  color:var(--ink);
+  overflow-x:hidden;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  height:68px;
+  background:rgba(253,246,227,0.96);
+  backdrop-filter:blur(16px);
+  border-bottom:2.5px solid var(--gold);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2.5rem;
+}
+
+.nav-logo{
+  display:flex;align-items:center;gap:12px;
+  text-decoration:none;color:var(--ink);
+  cursor:pointer;
+}
+
+.logo-mark{
+  width:44px;height:44px;border-radius:50%;
+  background:var(--green);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 3px 12px rgba(45,106,79,0.35);
+  flex-shrink:0;
+}
+
+.logo-text .en{
+  font-weight:900;font-size:1rem;
+  color:var(--green);line-height:1.1;
+}
+.logo-text .zh{
+  font-family:'Ma Shan Zheng',cursive;
+  font-size:0.95rem;color:var(--rust);line-height:1;
+}
+
+.nav-links{list-style:none;display:flex;gap:0.3rem;}
+.nav-links a{
+  text-decoration:none;color:var(--ink);
+  font-weight:700;font-size:0.9rem;
+  padding:7px 16px;border-radius:50px;
+  transition:all 0.2s;
+}
+.nav-links a:hover,.nav-links a.active{
+  background:var(--green);color:white;
+}
+
+/* ── PAGE SYSTEM ── */
+.page{display:none;padding-top:68px;min-height:100vh;}
+.page.active{display:block;}
+
+/* ══════════════════════════════════════
+   HOME PAGE
+══════════════════════════════════════ */
+
+/* HERO */
+.hero{
+  position:relative;
+  min-height:92vh;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  overflow:hidden;
+  padding:4rem 3rem 4rem 4rem;
+  gap:3rem;
+}
+
+.hero-bg{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg, #f5edd0 0%, #fdf6e3 50%, #e8f5ee 100%);
+  z-index:0;
+}
+
+/* Texture grain overlay */
+.hero-bg::after{
+  content:'';position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity:0.4;pointer-events:none;
+}
+
+/* Floating decorative chars */
+.deco-char{
+  position:absolute;
+  font-family:'Ma Shan Zheng',cursive;
+  color:var(--green);opacity:0.06;
+  pointer-events:none;user-select:none;
+  animation:floatDeco 8s ease-in-out infinite;
+}
+@keyframes floatDeco{
+  0%,100%{transform:translateY(0) rotate(-5deg);}
+  50%{transform:translateY(-18px) rotate(5deg);}
+}
+.dc1{font-size:14rem;top:5%;right:2%;animation-delay:0s;}
+.dc2{font-size:8rem;bottom:10%;left:1%;animation-delay:2s;}
+.dc3{font-size:6rem;top:30%;right:30%;animation-delay:4s;}
+
+.hero-left{position:relative;z-index:2;}
+
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--green);color:white;
+  font-size:0.72rem;font-weight:800;
+  letter-spacing:0.12em;text-transform:uppercase;
+  padding:5px 14px;border-radius:50px;
+  margin-bottom:1.5rem;
+  animation:fadeUp 0.6s ease both;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+.hero h1{
+  font-family:'Baloo 2',cursive;
+  font-size:clamp(2.2rem,5vw,3.8rem);
+  font-weight:900;line-height:1.1;
+  animation:fadeUp 0.7s 0.1s ease both;
+  color:var(--ink);
+}
+.hero h1 .green{color:var(--green);}
+.hero h1 .zh{
+  font-family:'Ma Shan Zheng',cursive;
+  color:var(--rust);
+  font-size:clamp(2.5rem,6vw,4.5rem);
+  display:block;margin-bottom:0.2rem;
+}
+
+.hero-sub{
+  font-size:1.05rem;font-weight:600;
+  color:var(--muted);line-height:1.75;
+  max-width:480px;margin:1.5rem 0 2.5rem;
+  animation:fadeUp 0.7s 0.2s ease both;
+}
+
+.hero-cta{
+  display:flex;gap:1rem;flex-wrap:wrap;
+  animation:fadeUp 0.7s 0.3s ease both;
+}
+
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 26px;border-radius:50px;
+  font-weight:800;font-size:0.95rem;
+  text-decoration:none;cursor:pointer;border:none;
+  transition:all 0.22s;font-family:'Baloo 2',cursive;
+}
+.btn-primary{
+  background:var(--green);color:white;
+  box-shadow:0 6px 20px rgba(45,106,79,0.35);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(45,106,79,0.45);}
+.btn-outline{
+  background:transparent;color:var(--ink);
+  border:2.5px solid var(--bark);
+}
+.btn-outline:hover{background:var(--bark);color:white;transform:translateY(-3px);}
+.btn-gold{
+  background:var(--gold);color:var(--ink);
+  box-shadow:0 6px 20px rgba(233,168,38,0.35);
+}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(233,168,38,0.45);}
+
+/* Hero right — book stack */
+.hero-right{
+  position:relative;z-index:2;
+  display:flex;justify-content:center;align-items:center;
+  animation:fadeUp 0.8s 0.35s ease both;
+}
+
+.book-stack{
+  position:relative;
+  width:280px;height:380px;
+}
+
+.stacked-book{
+  position:absolute;
+  width:200px;height:270px;
+  border-radius:6px 14px 14px 6px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:1.2rem 1rem;
+  box-shadow:-4px 4px 0 rgba(0,0,0,0.12),0 12px 32px rgba(0,0,0,0.18);
+  transition:transform 0.3s;
+}
+.stacked-book::before{
+  content:'';
+  position:absolute;left:0;top:0;bottom:0;
+  width:12px;border-radius:6px 0 0 6px;
+  background:rgba(0,0,0,0.2);
+}
+.stacked-book:hover{transform:translateY(-8px) rotate(0deg) !important;}
+
+.sb-main{
+  background:linear-gradient(160deg,var(--green),var(--green-d));
+  color:white;
+  top:0;left:40px;
+  transform:rotate(2deg);
+  z-index:3;
+}
+.sb-2{
+  background:linear-gradient(160deg,#4A90D9,#1a3a5c);
+  color:white;
+  top:20px;left:10px;
+  transform:rotate(-3deg);
+  z-index:2;
+}
+.sb-3{
+  background:linear-gradient(160deg,#E8831A,#5c2800);
+  color:white;
+  top:30px;left:60px;
+  transform:rotate(5deg);
+  z-index:1;
+}
+
+.sb-label{
+  font-size:0.55rem;font-weight:800;
+  letter-spacing:0.1em;text-transform:uppercase;
+  opacity:0.65;
+}
+.sb-emoji{font-size:3rem;text-align:center;display:block;margin:0.5rem 0;}
+.sb-title{font-weight:900;font-size:0.9rem;line-height:1.2;}
+.sb-zh{font-family:'Ma Shan Zheng',cursive;font-size:1rem;opacity:0.8;}
+
+/* STATS BAR */
+.stats-bar{
+  background:var(--green-d);
+  padding:2.5rem 4rem;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1rem;
+  text-align:center;
+}
+.stat-item{color:white;}
+.stat-num{
+  font-family:'Baloo 2',cursive;
+  font-size:2.5rem;font-weight:900;
+  color:var(--gold);display:block;line-height:1;
+}
+.stat-label{font-size:0.82rem;font-weight:600;opacity:0.75;margin-top:3px;}
+
+/* MISSION STRIP */
+.mission-strip{
+  background:var(--gold);
+  padding:1.2rem 4rem;
+  display:flex;align-items:center;justify-content:center;
+  gap:1.5rem;flex-wrap:wrap;
+  text-align:center;
+}
+.mission-strip .zh{
+  font-family:'Ma Shan Zheng',cursive;
+  font-size:1.8rem;color:var(--ink);
+}
+.mission-strip .en{
+  font-weight:800;font-size:1rem;color:var(--bark);
+  letter-spacing:0.02em;
+}
+
+/* WHY SECTION */
+.why-section{
+  padding:5rem 4rem;
+  max-width:1300px;margin:0 auto;
+}
+.section-eyebrow{
+  font-size:0.72rem;font-weight:800;
+  letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--green);margin-bottom:0.8rem;display:block;
+}
+.section-title{
+  font-family:'Baloo 2',cursive;
+  font-size:clamp(1.8rem,4vw,2.6rem);
+  font-weight:900;line-height:1.2;margin-bottom:1rem;
+}
+.section-title .zh{font-family:'Ma Shan Zheng',cursive;color:var(--rust);}
+
+/* Experience tiles */
+.exp-row{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:1.2rem;margin-top:2.5rem;
+}
+.exp-tile{
+  border-radius:20px;padding:1.8rem 1.5rem;
+  position:relative;overflow:hidden;
+  transition:transform 0.28s,box-shadow 0.28s;
+  cursor:default;
+}
+.exp-tile:hover{transform:translateY(-8px);box-shadow:0 16px 40px rgba(0,0,0,0.15);}
+.exp-tile::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(45deg,transparent,transparent 14px,rgba(255,255,255,0.06) 14px,rgba(255,255,255,0.06) 28px);
+}
+.et-icon{font-size:2.8rem;display:block;margin-bottom:0.8rem;position:relative;z-index:1;}
+.et-en{font-weight:900;font-size:1.05rem;color:white;position:relative;z-index:1;}
+.et-zh{font-family:'Ma Shan Zheng',cursive;font-size:1.6rem;color:white;opacity:0.88;display:block;margin:2px 0;position:relative;z-index:1;}
+.et-words{font-size:0.75rem;color:rgba(255,255,255,0.78);font-weight:600;margin-top:6px;position:relative;z-index:1;line-height:1.5;}
+.et-chengyu{
+  margin-top:10px;background:rgba(0,0,0,0.18);
+  border-radius:8px;padding:7px 10px;
+  font-size:0.82rem;font-weight:700;color:white;
+  position:relative;z-index:1;
+}
+.et-chengyu .cz{font-family:'Ma Shan Zheng',cursive;font-size:1.1rem;}
+
+/* ══════════════════════════════════════
+   PEDAGOGY PAGE
+══════════════════════════════════════ */
+.ped-hero{
+  background:linear-gradient(135deg,var(--green-d) 0%,#2d4a1e 100%);
+  padding:5rem 4rem 4rem;
+  position:relative;overflow:hidden;
+  color:white;
+}
+.ped-hero::before{
+  content:'学';
+  position:absolute;right:-2rem;top:50%;transform:translateY(-50%);
+  font-family:'Ma Shan Zheng',cursive;font-size:22rem;
+  color:rgba(255,255,255,0.04);pointer-events:none;line-height:1;
+}
+.ped-hero-inner{max-width:800px;position:relative;z-index:2;}
+.ped-hero h1{
+  font-family:'Ma Shan Zheng',cursive;
+  font-size:clamp(3rem,8vw,5.5rem);
+  color:var(--gold);line-height:1;margin-bottom:0.5rem;
+}
+.ped-hero h2{font-size:1.2rem;font-weight:600;opacity:0.75;max-width:560px;line-height:1.6;}
+
+/* Philosophy intro */
+.ped-intro{
+  max-width:900px;margin:0 auto;
+  padding:4rem 2rem;
+  text-align:center;
+}
+.ped-intro p{
+  font-size:1.15rem;line-height:1.85;color:var(--muted);
+  font-weight:600;
+}
+.ped-intro .pull-quote{
+  font-family:'Lora',serif;font-style:italic;
+  font-size:1.5rem;color:var(--green);
+  border-left:4px solid var(--gold);
+  padding-left:1.5rem;text-align:left;
+  margin:2.5rem 0;line-height:1.6;
+}
+.ped-intro .pull-quote .zh{
+  font-family:'Ma Shan Zheng',cursive;
+  font-style:normal;font-size:2rem;
+  color:var(--rust);display:block;margin-bottom:4px;
+}
+
+/* Four pillars */
+.pillars-section{
+  background:var(--cream-d);
+  padding:5rem 2rem;
+}
+.pillars-inner{max-width:1100px;margin:0 auto;}
+
+.pillars-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:1.5rem;margin-top:3rem;
+}
+.pillar-card{
+  background:white;border-radius:22px;
+  padding:2rem 1.8rem;
+  box-shadow:0 6px 24px rgba(0,0,0,0.06);
+  border-top:4px solid var(--gold);
+  transition:transform 0.25s,box-shadow 0.25s;
+}
+.pillar-card:hover{transform:translateY(-6px);box-shadow:0 14px 36px rgba(0,0,0,0.1);}
+.pillar-num{
+  font-family:'Ma Shan Zheng',cursive;
+  font-size:4rem;color:var(--green);opacity:0.15;
+  line-height:1;margin-bottom:-1rem;
+}
+.pillar-icon{font-size:2.5rem;display:block;margin-bottom:0.8rem;}
+.pillar-title{font-weight:900;font-size:1.1rem;margin-bottom:0.5rem;}
+.pillar-title .zh{font-family:'Ma Shan Zheng',cursive;color:var(--rust);font-size:1.3rem;}
+.pillar-desc{font-size:0.88rem;color:var(--muted);line-height:1.7;font-weight:600;}
+
+/* HOW IT WORKS — step flow */
+.how-section{
+  max-width:1100px;margin:0 auto;
+  padding:5rem 2rem;
+}
+.steps{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:0;margin-top:3rem;position:relative;
+}
+.steps::before{
+  content:'';
+  position:absolute;top:40px;left:10%;right:10%;
+  height:3px;
+  background:linear-gradient(90deg,var(--green),var(--gold),var(--rust));
+  border-radius:3px;
+  z-index:0;
+}
+.step{
+  text-align:center;padding:1rem;position:relative;z-index:1;
+}
+.step-circle{
+  width:80px;height:80px;border-radius:50%;
+  background:white;border:3px solid var(--green);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 1rem;
+  font-size:2rem;
+  box-shadow:0 4px 16px rgba(45,106,79,0.2);
+  transition:transform 0.2s;
+}
+.step:hover .step-circle{transform:scale(1.1);}
+.step-num{
+  position:absolute;top:0;right:calc(50% - 48px);
+  width:22px;height:22px;border-radius:50%;
+  background:var(--gold);color:var(--ink);
+  font-size:0.7rem;font-weight:900;
+  display:flex;align-items:center;justify-content:center;
+}
+.step-title{font-weight:800;font-size:0.95rem;margin-bottom:0.3rem;}
+.step-desc{font-size:0.8rem;color:var(--muted);line-height:1.5;font-weight:600;}
+
+/* FOUNDER */
+.founder-section{
+  background:linear-gradient(135deg,#fdefd8,#fff6e3);
+  padding:5rem 2rem;
+}
+.founder-inner{
+  max-width:1000px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 2fr;gap:4rem;align-items:center;
+}
+.founder-portrait{
+  background:linear-gradient(135deg,var(--cream-d),#fde8c8);
+  border-radius:24px;
+  aspect-ratio:3/4;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:1rem;
+  border:3px solid var(--gold);
+  position:relative;overflow:hidden;
+  box-shadow:0 12px 40px rgba(0,0,0,0.1);
+}
+.founder-portrait::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(45deg,transparent,transparent 20px,rgba(233,168,38,0.04) 20px,rgba(233,168,38,0.04) 40px);
+}
+.founder-avatar{font-size:7rem;position:relative;z-index:1;}
+.founder-zh{font-family:'Ma Shan Zheng',cursive;font-size:2.2rem;color:var(--rust);position:relative;z-index:1;}
+.founder-role{font-size:0.75rem;font-weight:800;letter-spacing:0.1em;color:var(--muted);position:relative;z-index:1;}
+
+.founder-content h2{
+  font-family:'Baloo 2',cursive;
+  font-size:1.9rem;font-weight:900;margin-bottom:1.2rem;
+}
+.founder-content p{
+  font-size:0.98rem;line-height:1.85;color:var(--muted);
+  margin-bottom:1rem;font-weight:600;
+}
+.founder-highlight{
+  background:white;border-left:5px solid var(--rust);
+  border-radius:0 14px 14px 0;
+  padding:1rem 1.4rem;margin:1.5rem 0;
+}
+.founder-highlight .zh-q{
+  font-family:'Ma Shan Zheng',cursive;
+  font-size:1.7rem;color:var(--rust);display:block;margin-bottom:4px;
+}
+.founder-highlight p{font-size:0.9rem;color:var(--ink);font-weight:700;margin:0;}
+
+/* ══════════════════════════════════════
+   AUDIOBOOKS PAGE
+══════════════════════════════════════ */
+.ab-hero{
+  background:var(--green-d);
+  padding:4rem 3rem;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.ab-hero::before{
+  content:'听';
+  position:absolute;left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  font-family:'Ma Shan Zheng',cursive;
+  font-size:28rem;color:rgba(255,255,255,0.03);
+  pointer-events:none;line-height:1;
+}
+.ab-hero h1{
+  font-family:'Ma Shan Zheng',cursive;
+  font-size:clamp(3rem,8vw,5rem);
+  color:var(--gold);margin-bottom:0.4rem;
+  position:relative;z-index:1;
+}
+.ab-hero p{
+  color:rgba(255,255,255,0.72);
+  font-size:1rem;font-weight:600;
+  position:relative;z-index:1;
+}
+
+/* FEATURED BOOK */
+.featured-book-section{
+  max-width:1200px;margin:0 auto;
+  padding:4rem 2rem 2rem;
+}
+.featured-label{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--gold);color:var(--ink);
+  font-size:0.72rem;font-weight:900;
+  letter-spacing:0.12em;text-transform:uppercase;
+  padding:5px 14px;border-radius:50px;margin-bottom:1.5rem;
+}
+
+.featured-layout{
+  display:grid;grid-template-columns:300px 1fr;
+  gap:3rem;align-items:start;
+}
+
+/* Big book cover */
+.big-book-cover{
+  border-radius:8px 20px 20px 8px;
+  overflow:hidden;
+  box-shadow:-8px 8px 0 rgba(0,0,0,0.1),0 20px 60px rgba(0,0,0,0.22);
+  position:relative;
+  aspect-ratio:3/4;
+  background:linear-gradient(160deg,var(--green),var(--green-d));
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:1.5rem;
+  transition:transform 0.3s;
+}
+.big-book-cover:hover{transform:perspective(600px) rotateY(-5deg) translateX(4px);}
+.big-book-cover::before{
+  content:'';
+  position:absolute;left:0;top:0;bottom:0;
+  width:16px;background:rgba(0,0,0,0.25);
+}
+.bbc-top{position:relative;z-index:1;}
+.bbc-series{font-size:0.6rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-bottom:4px;}
+.bbc-title-en{font-weight:900;font-size:1.1rem;color:white;line-height:1.2;}
+.bbc-title-zh{font-family:'Ma Shan Zheng',cursive;font-size:1.3rem;color:var(--gold);margin-top:3px;}
+.bbc-center{
+  flex:1;display:flex;align-items:center;justify-content:center;
+  font-size:6rem;position:relative;
+}
+.bbc-center .bg-char{
+  position:absolute;font-family:'Ma Shan Zheng',cursive;
+  font-size:12rem;color:rgba(255,255,255,0.07);
+  line-height:1;right:-10px;bottom:-10px;
+}
+.bbc-bottom{position:relative;z-index:1;}
+.bbc-badge{
+  display:inline-block;
+  background:var(--gold);color:var(--ink);
+  font-size:0.65rem;font-weight:800;
+  padding:3px 10px;border-radius:50px;
+  margin-bottom:6px;
+}
+.bbc-age{font-size:0.7rem;color:rgba(255,255,255,0.55);font-weight:700;}
+
+/* Book details right panel */
+.book-details h2{
+  font-family:'Baloo 2',cursive;
+  font-size:2rem;font-weight:900;margin-bottom:0.3rem;
+}
+.book-details .zh-title{
+  font-family:'Ma Shan Zheng',cursive;
+  font-size:1.8rem;color:var(--rust);margin-bottom:1rem;display:block;
+}
+.book-desc{
+  font-size:0.97rem;line-height:1.8;color:var(--muted);
+  font-weight:600;margin-bottom:1.5rem;
+  border-left:3px solid var(--gold);
+  padding-left:1rem;
+}
+
+/* Story tracks */
+.tracks-label{
+  font-size:0.7rem;font-weight:800;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:1rem;display:block;
+}
+.track-list{display:flex;flex-direction:column;gap:0.75rem;margin-bottom:2rem;}
+
+.track{
+  background:white;border-radius:14px;
+  padding:1rem 1.2rem;
+  display:flex;align-items:center;gap:1rem;
+  box-shadow:0 3px 12px rgba(0,0,0,0.06);
+  border:2px solid transparent;
+  transition:all 0.22s;cursor:pointer;
+}
+.track:hover{border-color:var(--green);transform:translateX(4px);}
+.track.playing{border-color:var(--green);background:#f0f9f4;}
+
+.track-num{
+  width:32px;height:32px;border-radius:50%;
+  background:var(--cream-d);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.75rem;font-weight:900;color:var(--muted);
+  flex-shrink:0;
+  transition:all 0.2s;
+}
+.track.playing .track-num{background:var(--green);color:white;}
+
+.track-info{flex:1;min-width:0;}
+.track-zh{font-family:'Ma Shan Zheng',cursive;font-size:1.2rem;color:var(--ink);line-height:1;}
+.track-en{font-size:0.78rem;font-weight:700;color:var(--muted);}
+
+.track-right{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.track-locked{
+  opacity:0.55;cursor:pointer;
+  background:#faf7f0;
+  border:2px dashed #e8dcbe !important;
+}
+.track-locked:hover{opacity:0.75;border-color:var(--gold) !important;transform:none !important;}
+
+.play-btn{
+  width:38px;height:38px;border-radius:50%;border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.9rem;
+  transition:all 0.2s;flex-shrink:0;
+}
+.play-btn-green{background:var(--green);color:white;box-shadow:0 3px 10px rgba(45,106,79,0.3);}
+.play-btn-green:hover{transform:scale(1.1);box-shadow:0 5px 16px rgba(45,106,79,0.4);}
+
+/* Wave bars */
+.wave-bars{display:flex;align-items:center;gap:2.5px;height:18px;}
+.wb{width:2.5px;border-radius:3px;background:var(--green);height:4px;opacity:0.3;}
+.is-playing .wb{opacity:1;animation:wb 0.7s ease infinite;}
+.wb:nth-child(1){animation-delay:0s;}
+.wb:nth-child(2){animation-delay:0.1s;}
+.wb:nth-child(3){animation-delay:0.2s;}
+.wb:nth-child(4){animation-delay:0.15s;}
+.wb:nth-child(5){animation-delay:0.05s;}
+@keyframes wb{0%,100%{height:3px;}50%{height:16px;}}
+
+/* ── STORY READER (inline) ── */
+.story-reader-section{
+  max-width:1200px;margin:0 auto;
+  padding:0 2rem 3rem;
+}
+
+.story-reader-card{
+  background:white;border-radius:24px;
+  box-shadow:0 8px 32px rgba(0,0,0,0.08);
+  overflow:hidden;
+  border:2px solid var(--cream-d);
+}
+
+.sr-header{
+  background:linear-gradient(135deg,var(--green),var(--green-d));
+  padding:2rem 2.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;
+}
+.sr-title-block{}
+.sr-chengyu{font-family:'Ma Shan Zheng',cursive;font-size:2.8rem;color:var(--gold);line-height:1;}
+.sr-pinyin{font-size:0.85rem;color:rgba(255,255,255,0.65);font-weight:700;letter-spacing:0.06em;}
+.sr-en{font-weight:800;font-size:1rem;color:white;margin-top:3px;}
+
+.sr-emojis{font-size:4rem;filter:drop-shadow(0 4px 8px rgba(0,0,0,0.2));}
+
+/* Story body */
+.sr-body{padding:2.5rem;}
+
+.story-scene{
+  background:linear-gradient(135deg,#e8f5ee,#f0faf4);
+  border-radius:16px;padding:1.5rem;
+  margin-bottom:1.5rem;
+  display:flex;align-items:flex-start;gap:1.2rem;
+}
+.scene-icon{font-size:2.2rem;flex-shrink:0;line-height:1;margin-top:2px;}
+.scene-text{font-size:0.95rem;line-height:1.85;color:var(--ink);font-weight:600;}
+.scene-text .zh-word{
+  font-family:'Ma Shan Zheng',cursive;
+  color:var(--rust);font-size:1.1rem;
+  background:rgba(196,92,38,0.08);
+  padding:1px 6px;border-radius:5px;
+}
+
+.character-says{
+  background:var(--cream);border-radius:14px;
+  padding:1.2rem 1.5rem;margin:1rem 0;
+  border-left:4px solid var(--gold);
+  position:relative;
+}
+.char-name{
+  font-size:0.65rem;font-weight:900;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:5px;
+}
+.char-text{font-size:0.93rem;line-height:1.75;color:var(--ink);font-weight:600;}
+.char-text .zh{font-family:'Noto Serif SC',serif;font-weight:700;}
+
+/* Vocab chips inline */
+.vocab-strip{
+  display:flex;gap:0.6rem;flex-wrap:wrap;margin:1rem 0;
+}
+.vchip{
+  background:white;border:2px solid var(--gold);
+  border-radius:10px;padding:5px 12px;
+  display:inline-flex;flex-direction:column;align-items:center;
+  transition:all 0.15s;cursor:default;
+}
+.vchip:hover{background:var(--gold-l);transform:translateY(-2px);}
+.vchip-zh{font-family:'Ma Shan Zheng',cursive;font-size:1.2rem;color:var(--ink);line-height:1;}
+.vchip-py{font-size:0.6rem;color:var(--gold);font-weight:800;letter-spacing:0.04em;}
+.vchip-en{font-size:0.6rem;color:var(--muted);font-weight:700;}
+
+/* Moral */
+.story-moral{
+  background:linear-gradient(135deg,var(--green),var(--green-d));
+  border-radius:16px;padding:2rem;
+  color:white;text-align:center;margin-top:1.5rem;
+}
+.moral-label{
+  font-size:0.65rem;font-weight:900;letter-spacing:0.15em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:0.8rem;
+}
+.moral-chengyu{
+  font-family:'Ma Shan Zheng',cursive;
+  font-size:2.5rem;color:var(--gold);line-height:1;margin-bottom:0.5rem;
+}
+.moral-text{font-size:0.9rem;opacity:0.85;line-height:1.75;font-weight:600;max-width:500px;margin:0 auto;}
+
+/* UPCOMING BOOKS */
+.upcoming-section{
+  background:var(--cream-d);
+  padding:4rem 2rem;
+}
+.upcoming-inner{max-width:1100px;margin:0 auto;}
+
+.upcoming-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:1.5rem;margin-top:2.5rem;
+}
+
+.upcoming-card{
+  background:white;border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 4px 16px rgba(0,0,0,0.07);
+  transition:transform 0.25s,box-shadow 0.25s;
+}
+.upcoming-card:hover{transform:translateY(-6px);box-shadow:0 12px 32px rgba(0,0,0,0.12);}
+
+.uc-banner{
+  height:160px;display:flex;align-items:center;justify-content:center;
+  font-size:4rem;position:relative;overflow:hidden;
+}
+.uc-banner .uc-bg{
+  position:absolute;font-family:'Ma Shan Zheng',cursive;
+  font-size:9rem;opacity:0.08;color:white;
+  right:-5px;bottom:-10px;line-height:1;
+}
+.uc-banner .uc-emoji{position:relative;z-index:2;}
+.uc-coming{
+  position:absolute;top:10px;right:10px;
+  background:rgba(0,0,0,0.25);backdrop-filter:blur(6px);
+  color:white;font-size:0.65rem;font-weight:800;
+  letter-spacing:0.08em;text-transform:uppercase;
+  padding:3px 10px;border-radius:50px;
+}
+
+.uc-body{padding:1.2rem 1.4rem;}
+.uc-series{font-size:0.6rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px;}
+.uc-title{font-weight:900;font-size:1rem;color:var(--ink);}
+.uc-zh{font-family:'Ma Shan Zheng',cursive;font-size:1.1rem;color:var(--rust);}
+.uc-desc{font-size:0.8rem;color:var(--muted);line-height:1.6;margin-top:6px;font-weight:600;}
+
+.notify-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:10px;padding:6px 14px;
+  border-radius:50px;border:2px solid var(--green);
+  background:transparent;color:var(--green);
+  font-size:0.75rem;font-weight:800;
+  cursor:pointer;font-family:'Baloo 2',cursive;
+  transition:all 0.2s;
+}
+.notify-btn:hover{background:var(--green);color:white;}
+
+/* Story tabs */
+.story-tab{
+  padding:10px 20px;border-radius:12px 12px 0 0;
+  border:2px solid var(--cream-d);border-bottom:none;
+  background:var(--cream-d);color:var(--muted);
+  font-family:'Baloo 2',cursive;font-weight:800;font-size:0.88rem;
+  cursor:pointer;transition:all 0.2s;
+}
+.story-tab.active{
+  background:white;color:var(--green);
+  border-color:var(--cream-d);
+  border-bottom:2px solid white;
+  position:relative;z-index:3;
+}
+.audio-sticky{
+  position:fixed;bottom:0;left:0;right:0;z-index:400;
+  background:white;
+  border-top:3px solid var(--gold);
+  padding:0.8rem 2rem;
+  display:none;
+  align-items:center;gap:1.2rem;
+  box-shadow:0 -4px 24px rgba(0,0,0,0.12);
+}
+.audio-sticky.show{display:flex;}
+
+.as-play{
+  width:46px;height:46px;border-radius:50%;
+  background:var(--green);color:white;border:none;
+  cursor:pointer;font-size:1.1rem;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 14px rgba(45,106,79,0.35);
+  transition:all 0.2s;flex-shrink:0;
+}
+.as-play:hover{transform:scale(1.08);}
+
+.as-info{min-width:0;}
+.as-track-name{font-weight:800;font-size:0.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.as-track-sub{font-size:0.7rem;color:var(--muted);font-weight:600;}
+
+.as-progress{flex:1;min-width:80px;}
+.as-track{height:5px;background:#eee;border-radius:10px;overflow:hidden;cursor:pointer;}
+.as-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--gold));border-radius:10px;width:0%;transition:width 0.4s linear;}
+.as-time{font-size:0.68rem;font-weight:700;color:#bbb;margin-top:2px;text-align:right;}
+
+.as-waves{display:flex;align-items:center;gap:2.5px;height:20px;}
+.as-wave{width:2.5px;border-radius:3px;background:var(--green);height:4px;opacity:0.3;}
+.is-playing-global .as-wave{opacity:1;animation:wb 0.7s ease infinite;}
+.as-wave:nth-child(1){animation-delay:0s;}
+.as-wave:nth-child(2){animation-delay:0.1s;}
+.as-wave:nth-child(3){animation-delay:0.2s;}
+.as-wave:nth-child(4){animation-delay:0.15s;}
+.as-wave:nth-child(5){animation-delay:0.05s;}
+
+.as-close{
+  background:none;border:none;color:#ccc;
+  font-size:1.1rem;cursor:pointer;padding:4px;flex-shrink:0;
+}
+.as-close:hover{color:var(--ink);}
+
+/* FOOTER */
+footer{
+  background:var(--ink);color:white;
+  padding:3rem 2rem;text-align:center;
+}
+.footer-logo{
+  display:flex;align-items:center;gap:12px;
+  justify-content:center;margin-bottom:1rem;
+}
+.footer-logo-zh{font-family:'Ma Shan Zheng',cursive;font-size:2rem;color:var(--gold);}
+.footer-logo-en{font-weight:800;font-size:1rem;color:white;line-height:1.2;}
+footer p{font-size:0.82rem;opacity:0.45;margin-top:0.5rem;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.55s ease,transform 0.55s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding:2.5rem 1.5rem;}
+  .hero-right{display:none;}
+  .stats-bar{grid-template-columns:repeat(2,1fr);padding:2rem 1.5rem;}
+  .featured-layout{grid-template-columns:1fr;}
+  .big-book-cover{max-width:240px;margin:0 auto;}
+  .founder-inner{grid-template-columns:1fr;gap:2rem;}
+  .founder-portrait{aspect-ratio:unset;padding:2rem;height:auto;}
+  nav{padding:0 1rem;}
+  .why-section,.how-section,.ped-intro,.featured-book-section,.story-reader-section{padding-left:1rem;padding-right:1rem;}
+  .ped-hero,.ab-hero,.founder-section,.pillars-section{padding-left:1.5rem;padding-right:1.5rem;}
+  .mission-strip{padding:1rem 1.5rem;}
+  .steps::before{display:none;}
+  .nav-links a{padding:6px 10px;font-size:0.82rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home');setActive(0)">
+    <div class="logo-mark">
+      <svg width="26" height="26" viewBox="0 0 26 26">
+        <path d="M13 22 L13 12 M13 16 Q8 11 6 4 Q13 4 13 12" fill="rgba(255,255,255,0.92)"/>
+        <path d="M13 14 Q18 9 20 2 Q13 2 13 10" fill="rgba(255,255,255,0.62)"/>
+        <path d="M13 22 L8 25 M13 22 L18 25 M13 22 L10 24" stroke="rgba(255,255,255,0.5)" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <div class="en">Little Roots, Big Explorers</div>
+      <div class="zh">小根大探险家</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#" class="active" onclick="showPage('home');setActive(0);return false;">Home</a></li>
+    <li><a href="#" onclick="showPage('pedagogy');setActive(1);return false;">Our Approach</a></li>
+    <li><a href="#" onclick="showPage('audiobooks');setActive(2);return false;">Audiobooks</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════════════════════════
+     HOME PAGE
+═══════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="deco-char dc1">探</div>
+    <div class="deco-char dc2">根</div>
+    <div class="deco-char dc3">学</div>
+
+    <div class="hero-left">
+      <div class="hero-eyebrow">🇸🇬 Made for Bilingual Singapore</div>
+      <h1>
+        <span class="zh">小根大探险家</span>
+        Mandarin through<br>
+        <span class="green">real adventures</span>
+      </h1>
+      <p class="hero-sub">
+        We pair every childhood outing — the zoo, the park, the bird park — with Chinese vocabulary and classic 成语 stories. Language learning that feels like play, not school.
+      </p>
+      <div class="hero-cta">
+        <button class="btn btn-primary" onclick="showPage('audiobooks');setActive(2)">🎧 Listen Now</button>
+        <button class="btn btn-outline" onclick="showPage('pedagogy');setActive(1)">Our Approach →</button>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="book-stack">
+        <div class="stacked-book sb-3">
+          <div><div class="sb-label">Little Roots · Book 3</div></div>
+          <span class="sb-emoji">🦜</span>
+          <div><div class="sb-title">Bird Park Explorer</div><div class="sb-zh">飞禽园探险家</div></div>
+        </div>
+        <div class="stacked-book sb-2">
+          <div><div class="sb-label">Little Roots · Book 2</div></div>
+          <span class="sb-emoji">🌳</span>
+          <div><div class="sb-title">Park Day Explorer</div><div class="sb-zh">公园探险家</div></div>
+        </div>
+        <div class="stacked-book sb-main">
+          <div><div class="sb-label">Little Roots · Book 1 — Out Now</div></div>
+          <span class="sb-emoji">🦁🐘</span>
+          <div><div class="sb-title">Zoo Day Explorer</div><div class="sb-zh">动物园探险家</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="stat-item"><span class="stat-num">4</span><div class="stat-label">成语 Stories in Book 1</div></div>
+    <div class="stat-item"><span class="stat-num">40+</span><div class="stat-label">New Chinese Words</div></div>
+    <div class="stat-item"><span class="stat-num">Ages 3–8</span><div class="stat-label">Perfect For</div></div>
+    <div class="stat-item"><span class="stat-num">🇸🇬</span><div class="stat-label">Singapore-Made</div></div>
+  </div>
+
+  <!-- Mission strip -->
+  <div class="mission-strip">
+    <span class="zh">处处皆课堂</span>
+    <span class="en">Every Place Is a Classroom — Chinese Through Every Adventure</span>
+  </div>
+
+  <!-- Why section -->
+  <div class="why-section">
+    <span class="section-eyebrow">The Little Roots Idea</span>
+    <h2 class="section-title">Your child's favourite <span class="zh">冒险</span> places,<br>now in Mandarin</h2>
+    <p style="color:var(--muted);font-weight:600;max-width:580px;line-height:1.75;font-size:0.97rem;">
+      Children remember what they experience. We anchor every Chinese word and 成语 to a real moment — a giraffe at the zoo, a bird at the park, a nurse at the hospital. The language sticks because the memory sticks.
+    </p>
+    <div class="exp-row reveal">
+      <div class="exp-tile" style="background:linear-gradient(135deg,#2D6A4F,#1a3d2e);">
+        <span class="et-icon">🦁</span>
+        <span class="et-en">At the Zoo</span>
+        <span class="et-zh">动物园</span>
+        <div class="et-words">大象 · 长颈鹿 · 老虎 · 猴子</div>
+        <div class="et-chengyu"><span class="cz">盲人摸象</span> · 狐假虎威</div>
+      </div>
+      <div class="exp-tile" style="background:linear-gradient(135deg,#4A90D9,#1a3a5c);">
+        <span class="et-icon">🌳</span>
+        <span class="et-en">At the Park</span>
+        <span class="et-zh">公园</span>
+        <div class="et-words">大树 · 蝴蝶 · 蚂蚁 · 花朵</div>
+        <div class="et-chengyu"><span class="cz">守株待兔</span> · 揠苗助长</div>
+      </div>
+      <div class="exp-tile" style="background:linear-gradient(135deg,#E8831A,#5c2800);">
+        <span class="et-icon">🦜</span>
+        <span class="et-en">Bird Park</span>
+        <span class="et-zh">飞禽园</span>
+        <div class="et-words">鹦鹉 · 火烈鸟 · 老鹰 · 燕子</div>
+        <div class="et-chengyu"><span class="cz">鹬蚌相争</span> · 如鱼得水</div>
+      </div>
+      <div class="exp-tile" style="background:linear-gradient(135deg,#6B3FA0,#3a1a6b);">
+        <span class="et-icon">✈️</span>
+        <span class="et-en">At the Airport</span>
+        <span class="et-zh">机场</span>
+        <div class="et-words">飞机 · 行李 · 护照 · 跑道</div>
+        <div class="et-chengyu"><span class="cz">鹏程万里</span> · 一帆风顺</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">
+      <div class="logo-mark" style="width:36px;height:36px;">
+        <svg width="20" height="20" viewBox="0 0 26 26">
+          <path d="M13 22 L13 12 M13 16 Q8 11 6 4 Q13 4 13 12" fill="rgba(255,255,255,0.92)"/>
+          <path d="M13 14 Q18 9 20 2 Q13 2 13 10" fill="rgba(255,255,255,0.62)"/>
+          <path d="M13 22 L8 25 M13 22 L18 25" stroke="rgba(255,255,255,0.5)" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="footer-logo-zh">小根大探险家</div>
+        <div class="footer-logo-en">Little Roots, Big Explorers</div>
+      </div>
+    </div>
+    <p>Chinese Through Every Adventure · Proudly Singapore-Made 🇸🇬</p>
+    <p style="margin-top:4px;">© 2024 Little Roots, Big Explorers Pte Ltd</p>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════
+     PEDAGOGY PAGE
+═══════════════════════════════════ -->
+<div id="page-pedagogy" class="page">
+  <div class="ped-hero">
+    <div class="ped-hero-inner">
+      <h1>我们的教学理念</h1>
+      <h2>Our Approach — Why children learn Mandarin better through adventure</h2>
+    </div>
+  </div>
+
+  <div class="ped-intro">
+    <p>Children are not empty vessels waiting to be filled with vocabulary lists. They are natural explorers who learn through experience, story and emotion. <strong>Little Roots, Big Explorers</strong> is built entirely on this truth.</p>
+    <div class="pull-quote">
+      <span class="zh">处处皆课堂，事事皆学问。</span>
+      Every place is a classroom. Every experience holds a lesson.
+    </div>
+    <p>Our audio stories meet children exactly where they are — at the zoo, at the park, at the bird park — and weave Mandarin vocabulary and ancient 成语 wisdom into the adventure they're already having.</p>
+  </div>
+
+  <!-- Four Pillars -->
+  <div class="pillars-section">
+    <div class="pillars-inner">
+      <span class="section-eyebrow">The Four Pillars</span>
+      <h2 class="section-title">How we teach · <span class="zh">教学四根基</span></h2>
+
+      <div class="pillars-grid reveal">
+        <div class="pillar-card">
+          <div class="pillar-num">一</div>
+          <span class="pillar-icon">🗺️</span>
+          <div class="pillar-title">Context-First Learning<br><span class="zh">情境先行</span></div>
+          <p class="pillar-desc">Every word is introduced inside a real, vivid setting your child already knows and loves. 大象 is not a word on a flashcard — it is the enormous, wrinkly creature right in front of you at the elephant enclosure, with its trunk spraying water and ears fanning the air. Words learned in context are never forgotten.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">二</div>
+          <span class="pillar-icon">👂</span>
+          <div class="pillar-title">Audio-First Immersion<br><span class="zh">听觉沉浸</span></div>
+          <p class="pillar-desc">Young children acquire language through listening — the same way they learned to speak their first words. Our professionally narrated stories, rich with natural sound and warm storytelling, allow children to absorb Mandarin tones, rhythm and cadence naturally. No reading required. Just press play.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">三</div>
+          <span class="pillar-icon">📜</span>
+          <div class="pillar-title">成语 as Memory Anchors<br><span class="zh">成语为锚</span></div>
+          <p class="pillar-desc">Classical Chinese idioms — 成语 — are four-character stories packed with meaning, image and rhythm. We select one 成语 per adventure that perfectly captures the lesson of the day. When a child later sees an elephant, they will remember 盲人摸象. When they spot a rabbit, they recall 守株待兔. The idiom becomes a permanent mental peg.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">四</div>
+          <span class="pillar-icon">😊</span>
+          <div class="pillar-title">Joy Before Pressure<br><span class="zh">乐学无忧</span></div>
+          <p class="pillar-desc">There are no tests here. No red pens. No rankings. A child who enjoys Mandarin will pursue it for life. A child who fears it will avoid it forever. Every story we create is designed to spark delight, curiosity and pride — in the language, in the culture, and in themselves as bilingual Singaporeans.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- How It Works -->
+  <div class="how-section">
+    <span class="section-eyebrow">The Learning Journey</span>
+    <h2 class="section-title">How one adventure works · <span class="zh">一次探险，怎么学？</span></h2>
+
+    <div class="steps reveal">
+      <div class="step">
+        <div class="step-circle">🦁</div>
+        <div class="step-num">1</div>
+        <div class="step-title">Go on the Adventure</div>
+        <p class="step-desc">Visit the zoo, the park, the bird park — any real place your child loves. The experience creates the memory.</p>
+      </div>
+      <div class="step">
+        <div class="step-circle">🎧</div>
+        <div class="step-num">2</div>
+        <div class="step-title">Press Play</div>
+        <p class="step-desc">Listen to the story on the way home, at bedtime, or on the Yoto player. The narration revisits the sights and sounds of the trip.</p>
+      </div>
+      <div class="step">
+        <div class="step-circle">📚</div>
+        <div class="step-num">3</div>
+        <div class="step-title">Meet New Words</div>
+        <p class="step-desc">Chinese vocabulary appears naturally in the story — 大象, 长鼻子, 耳朵 — in the exact moment the child needs them.</p>
+      </div>
+      <div class="step">
+        <div class="step-circle">📜</div>
+        <div class="step-num">4</div>
+        <div class="step-title">Discover the 成语</div>
+        <p class="step-desc">故事爷爷 (Grandpa Storyteller) weaves in the 成语 and its lesson at the perfect dramatic moment.</p>
+      </div>
+      <div class="step">
+        <div class="step-circle">✨</div>
+        <div class="step-num">5</div>
+        <div class="step-title">Carry It Forever</div>
+        <p class="step-desc">Back at the zoo next month? Your child will point and say "盲人摸象!" — and mean it. The adventure becomes the language.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Founder -->
+  <div class="founder-section">
+    <div style="max-width:860px;margin:0 auto;padding:5rem 2rem;" class="reveal">
+      <div style="text-align:center;margin-bottom:3rem;">
+        <span class="section-eyebrow">The Story Behind It</span>
+        <h2 class="section-title">Why <span class="zh">小根大探险家</span> was born</h2>
+      </div>
+
+      <div style="background:white;border-radius:24px;padding:3rem;box-shadow:0 6px 24px rgba(0,0,0,0.07);">
+        <p style="font-size:1rem;line-height:1.9;color:var(--muted);font-weight:600;margin-bottom:1.2rem;">
+          From the very beginning, I wanted my daughter to grow up loving Mandarin — not dreading it. So instead of flashcards and assessment books, I wove the language into her everyday life. We listened to Mandopop on the way to school, talked about the words in the songs, and found Chinese everywhere we went — at the market, the park, the zoo.
+        </p>
+        <p style="font-size:1rem;line-height:1.9;color:var(--muted);font-weight:600;margin-bottom:1.5rem;">
+          Then one day, a song came on. She was playing quietly in the back seat when she suddenly looked up and asked — entirely unprompted — <em>"Mummy, what does 地球 mean? And 一秒?"</em>
+        </p>
+        <div class="founder-highlight" style="margin-bottom:1.5rem;">
+          <span class="zh-q">地球… 一秒… 妈妈，那是什么意思？</span>
+          <p>She had heard the words in a song she loved, and her curiosity did the rest. That was the moment everything clicked for me.</p>
+        </div>
+        <p style="font-size:1rem;line-height:1.9;color:var(--muted);font-weight:600;margin-bottom:2rem;">
+          I realised then that learning our mother tongue doesn't have to be a burden. It doesn't have to be about tuition, 华文 homework, and rote drilling. When we tie language to real experiences — a song she loves, an animal she just saw, a place she still remembers — the words find her. She doesn't study them. She discovers them. And that's how they stick.
+        </p>
+        <div style="text-align:center;">
+          <button class="btn btn-primary" onclick="showPage('audiobooks');setActive(2)">🎧 Hear the Stories</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">
+      <div class="logo-mark" style="width:36px;height:36px;">
+        <svg width="20" height="20" viewBox="0 0 26 26">
+          <path d="M13 22 L13 12 M13 16 Q8 11 6 4 Q13 4 13 12" fill="rgba(255,255,255,0.92)"/>
+          <path d="M13 14 Q18 9 20 2 Q13 2 13 10" fill="rgba(255,255,255,0.62)"/>
+          <path d="M13 22 L8 25 M13 22 L18 25" stroke="rgba(255,255,255,0.5)" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="footer-logo-zh">小根大探险家</div>
+        <div class="footer-logo-en">Little Roots, Big Explorers</div>
+      </div>
+    </div>
+    <p>© 2024 Little Roots, Big Explorers Pte Ltd · Singapore 🇸🇬</p>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════
+     AUDIOBOOKS PAGE
+═══════════════════════════════════ -->
+<div id="page-audiobooks" class="page">
+
+  <div class="ab-hero">
+    <h1>故事音频库</h1>
+    <p>Audio Story Library · Listen. Explore. Remember.</p>
+  </div>
+
+  <!-- FEATURED: Zoo Day Explorer -->
+  <div class="featured-book-section">
+    <span class="featured-label">⭐ Out Now — Book 1</span>
+
+    <div class="featured-layout reveal">
+
+      <!-- Book Cover -->
+      <div>
+        <div class="big-book-cover">
+          <div class="bbc-top">
+            <div class="bbc-series">Little Roots, Big Explorers · Book 1</div>
+            <div class="bbc-title-en">Zoo Day Explorer</div>
+            <div class="bbc-title-zh">动物园大探险家</div>
+          </div>
+          <div class="bbc-center">
+            <span style="position:relative;z-index:2;">🦁🐘</span>
+            <div class="bg-char">象</div>
+          </div>
+          <div class="bbc-bottom">
+            <div class="bbc-badge">🎧 Audio Story Series</div>
+            <div class="bbc-age">Ages 3–8 · Available on Yoto</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Details + tracks -->
+      <div class="book-details">
+        <h2>Zoo Day Explorer</h2>
+        <span class="zh-title">动物园大探险家</span>
+        <p class="book-desc">
+          A day at the zoo has never been so full of meaning! Join our little explorers as they wander from the elephant house to the tiger enclosure, the monkey trail and the reptile room — discovering new Mandarin words and classic 成语 wisdom at every turn. Narrated warmly with sound effects that bring the zoo alive.
+        </p>
+
+        <span class="tracks-label">Stories in this audiobook</span>
+        <div class="track-list" id="track-list">
+
+          <div class="track" data-track="0" onclick="playTrack(0)">
+            <div class="track-num">1</div>
+            <div class="track-info">
+              <div class="track-zh">盲人摸象</div>
+              <div class="track-en">Blind Men &amp; the Elephant · At the Elephant House</div>
+            </div>
+            <div class="track-right">
+              <div class="wave-bars" id="wv-0"><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div></div>
+              <span class="track-dur" id="dur-0">2:12</span>
+              <button class="play-btn play-btn-green" id="pb-0">▶</button>
+            </div>
+          </div>
+
+          <div class="track" data-track="1" onclick="playTrack(1)">
+            <div class="track-num">2</div>
+            <div class="track-info">
+              <div class="track-zh">孔雀开屏</div>
+              <div class="track-en">The Peacock Spreads Its Feathers · At the Aviary</div>
+            </div>
+            <div class="track-right">
+              <div class="wave-bars" id="wv-1"><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div></div>
+              <span class="track-dur" id="dur-1">1:45</span>
+              <button class="play-btn play-btn-green" id="pb-1">▶</button>
+            </div>
+          </div>
+
+          <div class="track" data-track="2" onclick="playTrack(2)">
+            <div class="track-num">3</div>
+            <div class="track-info">
+              <div class="track-zh">马不停蹄</div>
+              <div class="track-en">Never-Stopping Hooves · At the Horse Paddock</div>
+            </div>
+            <div class="track-right">
+              <div class="wave-bars" id="wv-2"><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div></div>
+              <span class="track-dur" id="dur-2">1:57</span>
+              <button class="play-btn play-btn-green" id="pb-2">▶</button>
+            </div>
+          </div>
+
+          <!-- Locked tracks -->
+          <div class="track track-locked" onclick="showLockPrompt()">
+            <div class="track-num" style="background:#f0ead8;color:#ccc;">4</div>
+            <div class="track-info">
+              <div class="track-zh" style="color:#bbb;">狐假虎威</div>
+              <div class="track-en" style="color:#ccc;">The Fox Borrows the Tiger's Might · At the Tiger Enclosure</div>
+            </div>
+            <div class="track-right">
+              <span style="font-size:1.1rem;">🔒</span>
+              <span class="track-dur" style="color:#ddd;">—:——</span>
+            </div>
+          </div>
+
+          <div class="track track-locked" onclick="showLockPrompt()">
+            <div class="track-num" style="background:#f0ead8;color:#ccc;">5</div>
+            <div class="track-info">
+              <div class="track-zh" style="color:#bbb;">井底之蛙</div>
+              <div class="track-en" style="color:#ccc;">The Frog at the Bottom of the Well · At the Reptile House</div>
+            </div>
+            <div class="track-right">
+              <span style="font-size:1.1rem;">🔒</span>
+              <span class="track-dur" style="color:#ddd;">—:——</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Lock prompt banner -->
+        <div id="lock-prompt" style="display:none;background:linear-gradient(135deg,var(--green-d),var(--green));border-radius:16px;padding:1.2rem 1.5rem;margin-bottom:1.5rem;color:white;text-align:center;">
+          <div style="font-size:1.4rem;margin-bottom:4px;">🔒</div>
+          <div style="font-weight:800;font-size:0.95rem;margin-bottom:4px;">Stories 4 &amp; 5 are in the full audiobook</div>
+          <div style="font-size:0.82rem;opacity:0.8;margin-bottom:1rem;">Get the complete Zoo Day Explorer on Yoto to unlock all stories.</div>
+          <button class="btn btn-gold" style="font-size:0.85rem;padding:8px 20px;">🃏 Get on Yoto</button>
+        </div>
+
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="playTrack(0)">▶ Play First Story</button>
+          <button class="btn btn-gold">🃏 Find on Yoto</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STORY READER: 盲人摸象 -->
+  <div class="story-reader-section">
+    <!-- Story tabs -->
+    <div style="display:flex;gap:0.5rem;padding:0 2rem;margin-bottom:-2px;position:relative;z-index:2;flex-wrap:wrap;">
+      <button class="story-tab active" data-story="0" onclick="switchStory(0)">🐘 盲人摸象</button>
+      <button class="story-tab" data-story="1" onclick="switchStory(1)">🦚 孔雀开屏</button>
+      <button class="story-tab" data-story="2" onclick="switchStory(2)">🐴 马不停蹄</button>
+    </div>
+
+    <!-- STORY 0: 盲人摸象 -->
+    <div class="story-reader-card reveal story-panel" id="story-panel-0">
+      <div class="sr-header">
+        <div class="sr-title-block">
+          <div class="sr-chengyu">盲人摸象</div>
+          <div class="sr-pinyin">máng rén mō xiàng</div>
+          <div class="sr-en">Blind Men &amp; the Elephant</div>
+        </div>
+        <div class="sr-emojis">🙈🐘</div>
+      </div>
+      <div class="sr-body">
+        <div class="story-scene">
+          <div class="scene-icon">🚶</div>
+          <div class="scene-text">
+            小朋友们，我们来到了<span class="zh-word">大象馆</span>！这里人山人海围了好多人，有小朋友正在喂大象吃各种<span class="zh-word">蔬菜</span>和<span class="zh-word">香蕉</span>。另一旁还有几位<span class="zh-word">盲人叔叔</span>正摸着大象，想要知道它到底长什么样。盲人叔叔都看不到，各自在摸大象不同的部位。
+            <br><br>
+            <em style="color:var(--muted);font-size:0.88rem;">Hey little explorers, we've arrived at the Elephant House! There's a huge crowd here. Some children are feeding the elephant all kinds of vegetables and bananas. And nearby, several blind uncles are each feeling a different part of the elephant, trying to find out what it looks like.</em>
+          </div>
+        </div>
+        <div class="vocab-strip">
+          <div class="vchip"><span class="vchip-zh">大象</span><span class="vchip-py">dà xiàng</span><span class="vchip-en">elephant</span></div>
+          <div class="vchip"><span class="vchip-zh">蔬菜</span><span class="vchip-py">shū cài</span><span class="vchip-en">vegetables</span></div>
+          <div class="vchip"><span class="vchip-zh">香蕉</span><span class="vchip-py">xiāng jiāo</span><span class="vchip-en">banana</span></div>
+          <div class="vchip"><span class="vchip-zh">盲人</span><span class="vchip-py">máng rén</span><span class="vchip-en">blind person</span></div>
+        </div>
+        <div class="character-says">
+          <div class="char-name">🧔 First Uncle · touches the long trunk</div>
+          <div class="char-text"><span class="zh">"我知道啦！大象就像一根弯弯的粗水管，能伸能卷，还能喷水呢！"</span><br><em style="color:var(--muted);font-size:0.88rem;">"I know now! An elephant is like a curved thick hose — it stretches, curls and sprays water!"</em></div>
+        </div>
+        <div class="character-says">
+          <div class="char-name">🧔 Second Uncle · touches the big ear</div>
+          <div class="char-text"><span class="zh">"不对不对！大象明明就像一把大大的扇子，扇一扇就能带来凉风！"</span><br><em style="color:var(--muted);font-size:0.88rem;">"No no! An elephant is clearly like a huge fan — wave it and you get a cool breeze!"</em></div>
+        </div>
+        <div class="character-says">
+          <div class="char-name">🧔 Third Uncle · touches the thick leg</div>
+          <div class="char-text"><span class="zh">"你们都错啦！大象其实像一根结实的大柱子，稳稳地立在地上！"</span><br><em style="color:var(--muted);font-size:0.88rem;">"You're both wrong! An elephant is like a sturdy pillar standing firmly on the ground!"</em></div>
+        </div>
+        <div class="character-says">
+          <div class="char-name">🧔 Fourth Uncle · touches the wide body</div>
+          <div class="char-text"><span class="zh">"你们说得都不对，大象就像一座厚厚的墙，又宽又结实！"</span><br><em style="color:var(--muted);font-size:0.88rem;">"None of you are right! An elephant is like a thick wall — wide and solid!"</em></div>
+        </div>
+        <div class="vocab-strip">
+          <div class="vchip"><span class="vchip-zh">长鼻子</span><span class="vchip-py">cháng bí zi</span><span class="vchip-en">long trunk</span></div>
+          <div class="vchip"><span class="vchip-zh">大耳朵</span><span class="vchip-py">dà ěr duo</span><span class="vchip-en">big ears</span></div>
+          <div class="vchip"><span class="vchip-zh">粗腿</span><span class="vchip-py">cū tuǐ</span><span class="vchip-en">thick legs</span></div>
+          <div class="vchip"><span class="vchip-zh">身子</span><span class="vchip-py">shēn zi</span><span class="vchip-en">body</span></div>
+          <div class="vchip"><span class="vchip-zh">面红耳赤</span><span class="vchip-py">miàn hóng ěr chì</span><span class="vchip-en">flushed with anger</span></div>
+        </div>
+        <div class="story-scene">
+          <div class="scene-icon">👴</div>
+          <div class="scene-text">
+            大家争得<span class="zh-word">面红耳赤</span>，都说自己摸到的才是大象真正的样子。这时候<span class="zh-word">故事爷爷</span>走过来，笑着说：
+            <div class="character-says" style="margin-top:0.8rem;background:rgba(45,106,79,0.06);">
+              <div class="char-name" style="color:var(--green);">👴 故事爷爷 · Grandpa Storyteller</div>
+              <div class="char-text"><span class="zh">"孩子们，这就是成语'盲人摸象'的故事呀！它告诉我们，看事情不能只盯着一部分，要把全部都了解清楚，才能知道真相呢。"</span><br><em style="color:var(--muted);font-size:0.88rem;">"Children, this is the story of '盲人摸象'! It tells us we can't focus on just one part — we must understand the whole picture to find the truth."</em></div>
+            </div>
+          </div>
+        </div>
+        <div class="story-scene">
+          <div class="scene-icon">🐘</div>
+          <div class="scene-text">
+            小朋友们现在围着大象仔细看，大象是不是既有<span class="zh-word">长鼻子</span>、<span class="zh-word">大耳朵</span>，也有<span class="zh-word">粗腿</span>和<span class="zh-word">宽身子</span>。这就是<span class="zh-word">盲人摸象</span>的道理。<br><br>
+            <em style="color:var(--muted);font-size:0.88rem;">Now look at the elephant together — doesn't it have a long trunk, big ears, thick legs AND a wide body? That's the lesson of 盲人摸象.</em>
+          </div>
+        </div>
+        <div class="story-moral">
+          <div class="moral-label">The 成语 Lesson · 成语道理</div>
+          <div class="moral-chengyu">盲人摸象</div>
+          <div style="color:rgba(255,255,255,0.65);font-size:0.8rem;letter-spacing:0.08em;margin-bottom:0.8rem;">máng rén mō xiàng</div>
+          <div class="moral-text">Literally: "Blind men touching an elephant"<br>Meaning: <strong style="color:var(--gold);">Don't judge the whole by one part. Understand everything fully before drawing conclusions.</strong><br><br>看事情要全面，不能只看一部分！</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STORY 1: 孔雀开屏 -->
+    <div class="story-reader-card story-panel" id="story-panel-1" style="display:none;">
+      <div class="sr-header" style="background:linear-gradient(135deg,#5b4fcf,#2d1a80);">
+        <div class="sr-title-block">
+          <div class="sr-chengyu">孔雀开屏</div>
+          <div class="sr-pinyin">kǒng què kāi píng</div>
+          <div class="sr-en">The Peacock Spreads Its Feathers</div>
+        </div>
+        <div class="sr-emojis">🦚✨</div>
+      </div>
+      <div class="sr-body">
+        <div class="story-scene">
+          <div class="scene-icon">🦚</div>
+          <div class="scene-text">
+            小朋友们，逛动物园的时候有没有看到<span class="zh-word">孔雀</span>？孔雀非常<span class="zh-word">优雅</span>，昂着头，慢慢地走到草地中央。它的步伐<span class="zh-word">轻盈</span>，好像在跳舞一样。孔雀的眼睛<span class="zh-word">闪闪发亮</span>，仿佛在说："大家注意看，我要表演啦！"
+            <br><br>
+            <em style="color:var(--muted);font-size:0.88rem;">Little explorers, have you spotted a peacock at the zoo? The peacock walks so elegantly — head held high, gliding to the centre of the lawn as if dancing, eyes sparkling as if to say: "Watch closely, I'm about to perform!"</em>
+          </div>
+        </div>
+        <div class="vocab-strip">
+          <div class="vchip"><span class="vchip-zh">孔雀</span><span class="vchip-py">kǒng què</span><span class="vchip-en">peacock</span></div>
+          <div class="vchip"><span class="vchip-zh">优雅</span><span class="vchip-py">yōu yǎ</span><span class="vchip-en">elegant</span></div>
+          <div class="vchip"><span class="vchip-zh">轻盈</span><span class="vchip-py">qīng yíng</span><span class="vchip-en">graceful</span></div>
+          <div class="vchip"><span class="vchip-zh">羽毛</span><span class="vchip-py">yǔ máo</span><span class="vchip-en">feathers</span></div>
+        </div>
+        <div class="story-scene">
+          <div class="scene-icon">🌈</div>
+          <div class="scene-text">
+            忽然，它把<span class="zh-word">尾巴</span>轻轻一抬，"哗——"的一声，<span class="zh-word">五彩缤纷</span>的<span class="zh-word">羽毛</span>像一把大扇子展开了。红的、绿的、蓝的、金的，<span class="zh-word">闪闪发亮</span>，就像彩虹落在地上。阳光照在羽毛上，亮晶晶的，好像一颗颗小星星在<span class="zh-word">闪烁</span>。<br><br>
+            <em style="color:var(--muted);font-size:0.88rem;">Suddenly it lifted its tail — whoosh! — a brilliant fan of colourful feathers spread open. Red, green, blue, gold, sparkling like a rainbow on the ground, each feather glittering like a tiny star in the sunlight.</em>
+          </div>
+        </div>
+        <div class="character-says">
+          <div class="char-name">👧 A curious child</div>
+          <div class="char-text"><span class="zh">"它是不是在炫耀自己呀？"</span><br><em style="color:var(--muted);font-size:0.88rem;">"Is it showing off?"</em></div>
+        </div>
+        <div class="character-says">
+          <div class="char-name">👦 Another child</div>
+          <div class="char-text"><span class="zh">"是呀，它在展示自己最漂亮的一面呢！"</span><br><em style="color:var(--muted);font-size:0.88rem;">"Yes! It's showing everyone its most beautiful side!"</em></div>
+        </div>
+        <div class="story-scene">
+          <div class="scene-icon">👴</div>
+          <div class="scene-text">
+            <div class="character-says" style="background:rgba(45,106,79,0.06);">
+              <div class="char-name" style="color:var(--green);">👴 故事爷爷 · Grandpa Storyteller</div>
+              <div class="char-text"><span class="zh">"孩子们，这就是成语'孔雀开屏'的意思呀！它不仅形容孔雀展开尾羽时的美丽景象，也比喻人或事物把最精彩的一面展示出来。就像你们在表演节目时，会把最好的舞蹈、最动听的歌声展现给大家看。"</span><br><em style="color:var(--muted);font-size:0.88rem;">"Children, this is '孔雀开屏'! It describes not just the peacock's beautiful display, but also how people show their best side — just like when you perform your best dance or your most beautiful singing for everyone to see."</em></div>
+            </div>
+          </div>
+        </div>
+        <div class="story-scene">
+          <div class="scene-icon">🌿</div>
+          <div class="scene-text">
+            孔雀依然在草地上慢慢走着，它的<span class="zh-word">羽毛</span>在风里轻轻摇摆，好像在向大家说："记住哦，每个人都有最美的一面，要勇敢地展示出来！"<br><br>
+            <em style="color:var(--muted);font-size:0.88rem;">The peacock keeps walking slowly across the lawn, feathers swaying gently in the breeze, as if to say: "Remember — everyone has a most beautiful side. Be brave enough to show it!"</em>
+          </div>
+        </div>
+        <div class="vocab-strip">
+          <div class="vchip"><span class="vchip-zh">五彩缤纷</span><span class="vchip-py">wǔ cǎi bīn fēn</span><span class="vchip-en">colourful</span></div>
+          <div class="vchip"><span class="vchip-zh">展示</span><span class="vchip-py">zhǎn shì</span><span class="vchip-en">to show/display</span></div>
+          <div class="vchip"><span class="vchip-zh">炫耀</span><span class="vchip-py">xuàn yào</span><span class="vchip-en">to show off</span></div>
+          <div class="vchip"><span class="vchip-zh">闪烁</span><span class="vchip-py">shǎn shuò</span><span class="vchip-en">to sparkle</span></div>
+        </div>
+        <div class="story-moral" style="background:linear-gradient(135deg,#5b4fcf,#2d1a80);">
+          <div class="moral-label">The 成语 Lesson · 成语道理</div>
+          <div class="moral-chengyu">孔雀开屏</div>
+          <div style="color:rgba(255,255,255,0.65);font-size:0.8rem;letter-spacing:0.08em;margin-bottom:0.8rem;">kǒng què kāi píng</div>
+          <div class="moral-text">Literally: "The peacock spreads its screen"<br>Meaning: <strong style="color:var(--gold);">To show one's most brilliant side proudly and confidently.</strong><br><br>每个人都有最美的一面，要勇敢地展示出来！</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STORY 2: 马不停蹄 -->
+    <div class="story-reader-card story-panel" id="story-panel-2" style="display:none;">
+      <div class="sr-header" style="background:linear-gradient(135deg,#8b4513,#4a1c00);">
+        <div class="sr-title-block">
+          <div class="sr-chengyu">马不停蹄</div>
+          <div class="sr-pinyin">mǎ bù tíng tí</div>
+          <div class="sr-en">Never-Stopping Hooves</div>
+        </div>
+        <div class="sr-emojis">🐴💨</div>
+      </div>
+      <div class="sr-body">
+        <div class="story-scene">
+          <div class="scene-icon">👂</div>
+          <div class="scene-text">
+            "嗒嗒嗒"，"嗒嗒嗒"，动物园里远处传来"嗒嗒嗒"的声音。大家兴奋地跑去看，原来，是一匹<span class="zh-word">小马</span>正在草地上<span class="zh-word">奔跑</span>呢！<span class="zh-word">蹄子</span>敲在地上，发出<span class="zh-word">清脆</span>的响声。小马不停地奔跑。<br><br>
+            <em style="color:var(--muted);font-size:0.88rem;">"Clip-clop, clip-clop!" — a sound echoes from across the zoo. Everyone runs to see: a little horse galloping across the lawn! Its hooves strike the ground with a crisp, clear sound. The little horse never stops running.</em>
+          </div>
+        </div>
+        <div class="vocab-strip">
+          <div class="vchip"><span class="vchip-zh">小马</span><span class="vchip-py">xiǎo mǎ</span><span class="vchip-en">little horse</span></div>
+          <div class="vchip"><span class="vchip-zh">蹄子</span><span class="vchip-py">tí zi</span><span class="vchip-en">hooves</span></div>
+          <div class="vchip"><span class="vchip-zh">奔跑</span><span class="vchip-py">bēn pǎo</span><span class="vchip-en">to gallop/run</span></div>
+          <div class="vchip"><span class="vchip-zh">清脆</span><span class="vchip-py">qīng cuì</span><span class="vchip-en">crisp &amp; clear</span></div>
+        </div>
+        <div class="character-says">
+          <div class="char-name">👧👦 The children chasing the horse</div>
+          <div class="char-text"><span class="zh">"小马，你怎么一直不停呀？"</span><br><em style="color:var(--muted);font-size:0.88rem;">"Little horse, why don't you ever stop?"</em></div>
+        </div>
+        <div class="character-says">
+          <div class="char-name">🐴 The little horse</div>
+          <div class="char-text"><span class="zh">"我正在练习呢！我要马不停蹄地跑，才能变得更强壮！"</span><br><em style="color:var(--muted);font-size:0.88rem;">"I'm practising! I have to keep galloping without stopping, so I can grow stronger!"</em></div>
+        </div>
+        <div class="story-scene">
+          <div class="scene-icon">🐘</div>
+          <div class="scene-text">
+            它一路不停，跑过草地、跑过小桥，甚至跑到大象的<span class="zh-word">池塘</span>边。大象用<span class="zh-word">长鼻子</span>卷起水，洒在小马身上，像给它降温一样。<br><br>
+            <span class="zh">"谢谢你，大象朋友！我还要继续跑！"</span><br><em style="color:var(--muted);font-size:0.88rem;">It ran and ran — past the lawn, over the bridge, all the way to the elephant's pond. The elephant curled its trunk, sprayed water over the horse to cool it down. "Thank you, elephant friend! I must keep going!"</em>
+          </div>
+        </div>
+        <div class="story-scene">
+          <div class="scene-icon">👴</div>
+          <div class="scene-text">
+            <div class="character-says" style="background:rgba(45,106,79,0.06);">
+              <div class="char-name" style="color:var(--green);">👴 故事爷爷 · Grandpa Storyteller</div>
+              <div class="char-text"><span class="zh">"孩子们，这就是成语'马不停蹄'的意思呀！它形容马儿不停地奔跑，也比喻人做事情很努力、很勤奋，一直坚持下去，不轻易停下来。"</span><br><em style="color:var(--muted);font-size:0.88rem;">"Children, this is '马不停蹄'! It describes a horse that never stops running — and also means a person who works hard and perseveres, never giving up easily."</em></div>
+            </div>
+          </div>
+        </div>
+        <div class="vocab-strip">
+          <div class="vchip"><span class="vchip-zh">坚持</span><span class="vchip-py">jiān chí</span><span class="vchip-en">to persevere</span></div>
+          <div class="vchip"><span class="vchip-zh">勤奋</span><span class="vchip-py">qín fèn</span><span class="vchip-en">hardworking</span></div>
+          <div class="vchip"><span class="vchip-zh">强壮</span><span class="vchip-py">qiáng zhuàng</span><span class="vchip-en">strong</span></div>
+          <div class="vchip"><span class="vchip-zh">练习</span><span class="vchip-py">liàn xí</span><span class="vchip-en">to practise</span></div>
+        </div>
+        <div class="story-scene">
+          <div class="scene-icon">🌅</div>
+          <div class="scene-text">
+            小马在动物园里继续<span class="zh-word">奔跑</span>，它的<span class="zh-word">蹄声</span>像鼓点一样，提醒大家：只要<span class="zh-word">坚持不懈</span>，就能看到最美风景。<br><br>
+            <em style="color:var(--muted);font-size:0.88rem;">The little horse keeps galloping through the zoo, its hoofbeats like a drum, reminding everyone: keep going without giving up, and you'll see the most beautiful sights.</em>
+          </div>
+        </div>
+        <div class="story-moral" style="background:linear-gradient(135deg,#8b4513,#4a1c00);">
+          <div class="moral-label">The 成语 Lesson · 成语道理</div>
+          <div class="moral-chengyu">马不停蹄</div>
+          <div style="color:rgba(255,255,255,0.65);font-size:0.8rem;letter-spacing:0.08em;margin-bottom:0.8rem;">mǎ bù tíng tí</div>
+          <div class="moral-text">Literally: "The horse never stops its hooves"<br>Meaning: <strong style="color:var(--gold);">To work without pause, to keep going with energy and determination.</strong><br><br>只要坚持不懈，就能看到最美风景！</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UPCOMING BOOKS -->
+  <div class="upcoming-section">
+    <div class="upcoming-inner">
+      <span class="section-eyebrow">Coming Soon</span>
+      <h2 class="section-title">More adventures on the way · <span class="zh">更多探险即将来临</span></h2>
+
+      <div class="upcoming-grid reveal">
+
+        <div class="upcoming-card">
+          <div class="uc-banner" style="background:linear-gradient(135deg,#4A90D9,#1a3a5c);">
+            <div class="uc-bg">公</div>
+            <span class="uc-emoji">🌳🦋</span>
+            <span class="uc-coming">Coming Soon</span>
+          </div>
+          <div class="uc-body">
+            <div class="uc-series">Little Roots · Book 2</div>
+            <div class="uc-title">Park Day Explorer</div>
+            <div class="uc-zh">公园大探险家</div>
+            <div class="uc-desc">Slow down and look around — the park is full of lessons. Discover 守株待兔 by a tree stump, and 揠苗助长 in the garden beds.</div>
+            <button class="notify-btn">🔔 Notify Me</button>
+          </div>
+        </div>
+
+        <div class="upcoming-card">
+          <div class="uc-banner" style="background:linear-gradient(135deg,#E8831A,#5c2800);">
+            <div class="uc-bg">飞</div>
+            <span class="uc-emoji">🦜🦩</span>
+            <span class="uc-coming">Coming Soon</span>
+          </div>
+          <div class="uc-body">
+            <div class="uc-series">Little Roots · Book 3</div>
+            <div class="uc-title">Bird Park Explorer</div>
+            <div class="uc-zh">飞禽园大探险家</div>
+            <div class="uc-desc">Wings, feathers and ancient wisdom! Meet the quarrelling snipe and clam (鹬蚌相争) and explore the colourful world of birds in Mandarin.</div>
+            <button class="notify-btn">🔔 Notify Me</button>
+          </div>
+        </div>
+
+        <div class="upcoming-card">
+          <div class="uc-banner" style="background:linear-gradient(135deg,#6B3FA0,#2a1445);">
+            <div class="uc-bg">机</div>
+            <span class="uc-emoji">✈️🧳</span>
+            <span class="uc-coming">Coming Soon</span>
+          </div>
+          <div class="uc-body">
+            <div class="uc-series">Little Roots · Book 4</div>
+            <div class="uc-title">Airport Explorer</div>
+            <div class="uc-zh">机场大探险家</div>
+            <div class="uc-desc">Passports, runways and faraway places! Learn the language of travel and discover 鹏程万里 — the great journey that awaits every little explorer.</div>
+            <button class="notify-btn">🔔 Notify Me</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">
+      <div class="logo-mark" style="width:36px;height:36px;">
+        <svg width="20" height="20" viewBox="0 0 26 26">
+          <path d="M13 22 L13 12 M13 16 Q8 11 6 4 Q13 4 13 12" fill="rgba(255,255,255,0.92)"/>
+          <path d="M13 14 Q18 9 20 2 Q13 2 13 10" fill="rgba(255,255,255,0.62)"/>
+          <path d="M13 22 L8 25 M13 22 L18 25" stroke="rgba(255,255,255,0.5)" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="footer-logo-zh">小根大探险家</div>
+        <div class="footer-logo-en">Little Roots, Big Explorers</div>
+      </div>
+    </div>
+    <p>© 2024 Little Roots, Big Explorers Pte Ltd · Singapore 🇸🇬</p>
+  </footer>
+</div>
+
+<!-- ═══ STICKY AUDIO BAR ═══ -->
+<div class="audio-sticky" id="audio-sticky">
+  <button class="as-play" id="as-play-btn" onclick="toggleGlobalPlay()">▶</button>
+  <div class="as-info">
+    <div class="as-track-name" id="as-track-name">盲人摸象 — Blind Men & the Elephant</div>
+    <div class="as-track-sub">Zoo Day Explorer · Little Roots, Big Explorers</div>
+  </div>
+  <div class="as-progress">
+    <div class="as-track" onclick="seekGlobal(event)">
+      <div class="as-fill" id="as-fill"></div>
+    </div>
+    <div class="as-time" id="as-time">0:00 / 4:20</div>
+  </div>
+  <div class="as-waves" id="as-waves">
+    <div class="as-wave"></div><div class="as-wave"></div>
+    <div class="as-wave"></div><div class="as-wave"></div>
+    <div class="as-wave"></div>
+  </div>
+  <button class="as-close" onclick="closeAudio()">✕</button>
+</div>
+
+<script>
+// ─── PAGE NAV ───
+const pages = ['home','pedagogy','audiobooks'];
+const navLinks = document.querySelectorAll('.nav-links a');
+
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  window.scrollTo(0,0);
+  stopAll();
+}
+
+function setActive(idx) {
+  navLinks.forEach(a => a.classList.remove('active'));
+  navLinks[idx].classList.add('active');
+}
+
+// ─── SCROLL REVEAL ───
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold: 0.1});
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+// ─── AUDIO STATE ───
+// ─── AUDIO ENGINE ───
+const audioFiles = [
+  'audio_mang.m4a',
+  'audio_kongque.m4a',
+  'audio_ma.m4a',
+];
+const trackMeta = [
+  {zh:'盲人摸象', en:'Blind Men & the Elephant', dur: 132.7},
+  {zh:'孔雀开屏', en:'The Peacock Spreads Its Feathers', dur: 105.9},
+  {zh:'马不停蹄', en:'Never-Stopping Hooves', dur: 117.1},
+];
+
+let audioEl = null;       // single active Audio element
+let currentTrack = -1;
+let isPlaying = false;
+let rafId = null;
+
+// Show hardcoded durations immediately on page load
+trackMeta.forEach((t, i) => {
+  const el = document.getElementById('dur-' + i);
+  if (el) el.textContent = fmtTime(t.dur);
+});
+
+function fmtTime(sec) {
+  if (!sec || isNaN(sec) || sec <= 0) return '--:--';
+  return Math.floor(sec / 60) + ':' + String(Math.floor(sec % 60)).padStart(2, '0');
+}
+
+function stopAll() {
+  isPlaying = false;
+  cancelAnimationFrame(rafId);
+  if (audioEl) { audioEl.pause(); audioEl.src = ''; audioEl = null; }
+  document.querySelectorAll('.track').forEach(t => t.classList.remove('playing'));
+  document.querySelectorAll('.wave-bars').forEach(w => w.classList.remove('is-playing'));
+  document.querySelectorAll('.play-btn').forEach(b => { if (b.textContent === '■') b.textContent = '▶'; });
+  document.getElementById('as-play-btn').textContent = '▶';
+  document.getElementById('as-waves').classList.remove('is-playing-global');
+}
+
+function updateProgressBar() {
+  if (!isPlaying || !audioEl) return;
+  const dur = (audioEl.duration && !isNaN(audioEl.duration)) ? audioEl.duration : trackMeta[currentTrack].dur;
+  const cur = audioEl.currentTime || 0;
+  const pct = dur > 0 ? (cur / dur) * 100 : 0;
+  document.getElementById('as-fill').style.width = pct + '%';
+  document.getElementById('as-time').textContent = fmtTime(cur) + ' / ' + fmtTime(dur);
+  rafId = requestAnimationFrame(updateProgressBar);
+}
+
+function playTrack(idx) {
+  if (idx >= audioFiles.length) return;
+  if (currentTrack === idx && isPlaying) { stopAll(); return; }
+  stopAll();
+  currentTrack = idx;
+
+  // Create a fresh Audio element right here inside the user gesture —
+  // this is what Chrome requires for autoplay permission
+  audioEl = new Audio(audioFiles[idx]);
+  audioEl.addEventListener('ended', stopAll, { once: true });
+
+  // Update UI
+  const t = trackMeta[idx];
+  document.getElementById('as-track-name').textContent = t.zh + ' — ' + t.en;
+  document.getElementById('as-fill').style.width = '0%';
+  document.getElementById('as-time').textContent = '0:00 / ' + fmtTime(t.dur);
+  document.getElementById('audio-sticky').classList.add('show');
+  document.getElementById('as-play-btn').textContent = '■';
+  document.getElementById('as-waves').classList.add('is-playing-global');
+
+  document.querySelectorAll('.track').forEach(tr => tr.classList.remove('playing'));
+  const tEl = document.querySelector('[data-track="' + idx + '"]');
+  if (tEl) tEl.classList.add('playing');
+
+  document.querySelectorAll('.wave-bars').forEach(w => w.classList.remove('is-playing'));
+  const wEl = document.getElementById('wv-' + idx);
+  if (wEl) wEl.classList.add('is-playing');
+
+  document.querySelectorAll('.play-btn').forEach(b => { if (b.textContent === '■') b.textContent = '▶'; });
+  const pb = document.getElementById('pb-' + idx);
+  if (pb) pb.textContent = '■';
+
+  // Update duration label once real metadata loads
+  audioEl.addEventListener('loadedmetadata', () => {
+    const durEl = document.getElementById('dur-' + idx);
+    if (durEl && audioEl.duration) durEl.textContent = fmtTime(audioEl.duration);
+    document.getElementById('as-time').textContent = '0:00 / ' + fmtTime(audioEl.duration);
+  }, { once: true });
+
+  // Play — created synchronously inside click handler so Chrome allows it
+  audioEl.play().then(() => {
+    isPlaying = true;
+    rafId = requestAnimationFrame(updateProgressBar);
+  }).catch(err => {
+    console.warn('Playback blocked:', err);
+    stopAll();
+  });
+}
+
+function toggleGlobalPlay() {
+  if (currentTrack === -1) { playTrack(0); return; }
+  if (isPlaying) {
+    isPlaying = false;
+    if (audioEl) audioEl.pause();
+    cancelAnimationFrame(rafId);
+    document.getElementById('as-play-btn').textContent = '▶';
+    document.getElementById('as-waves').classList.remove('is-playing-global');
+    const wEl = document.getElementById('wv-' + currentTrack);
+    if (wEl) wEl.classList.remove('is-playing');
+  } else {
+    if (!audioEl) { playTrack(currentTrack); return; }
+    audioEl.play().then(() => {
+      isPlaying = true;
+      document.getElementById('as-play-btn').textContent = '■';
+      document.getElementById('as-waves').classList.add('is-playing-global');
+      const wEl = document.getElementById('wv-' + currentTrack);
+      if (wEl) wEl.classList.add('is-playing');
+      rafId = requestAnimationFrame(updateProgressBar);
+    }).catch(err => console.warn(err));
+  }
+}
+
+function seekGlobal(e) {
+  if (!audioEl || currentTrack === -1) return;
+  const dur = audioEl.duration || trackMeta[currentTrack].dur;
+  if (!dur) return;
+  const rect = e.currentTarget.getBoundingClientRect();
+  const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+  audioEl.currentTime = pct * dur;
+  document.getElementById('as-fill').style.width = (pct * 100) + '%';
+}
+
+function closeAudio() {
+  stopAll();
+  document.getElementById('audio-sticky').classList.remove('show');
+}
+
+function switchStory(idx) {
+  document.querySelectorAll('.story-panel').forEach(p => p.style.display = 'none');
+  document.querySelectorAll('.story-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('story-panel-'+idx).style.display = 'block';
+  document.querySelector('[data-story="'+idx+'"]').classList.add('active');
+  playTrack(idx);
+}
+
+function showLockPrompt() {
+  const p = document.getElementById('lock-prompt');
+  p.style.display = 'block';
+  p.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+// Notify buttons
+document.querySelectorAll('.notify-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    this.textContent = '✅ We\'ll let you know!';
+    this.style.background = 'var(--green)';
+    this.style.color = 'white';
+    this.style.borderColor = 'var(--green)';
+    this.disabled = true;
+  });
+});
+</script>
+</body>
+</html>
